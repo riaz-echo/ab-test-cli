@@ -6,9 +6,7 @@ $light-blue: #e2eff4;
 $heading-font: "Montserrat", sans-serif;
 $body-font: "Nunito Sans", sans-serif;
 
-// =============== ANTI-FLICKER ===============
-// Old slideshow hero: hidden (space kept) from first paint until the JS swaps in the new design.
-// Not scoped to the body class on purpose, so it applies before the JS runs. Targeting is limited to /products/membership.
+
 @keyframes ab-odt032-reveal {
     to {
         visibility: visible;
@@ -17,10 +15,8 @@ $body-font: "Nunito Sans", sans-serif;
 
 body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_h1"] {
     visibility: hidden;
-    // Failsafe: show the old hero after 3s if the JS never runs
     animation: ab-odt032-reveal 0s linear 3s forwards;
 }
-
 
 .AB-ODT032 {
     .ab-odt032-hidden {
@@ -59,8 +55,8 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
     .ab-odt032-heading {
         font-family: $heading-font;
         font-weight: 700;
-        font-size: 24px;
-        line-height: 32px;
+        font-size: 26px;
+        line-height: 36px;
         text-transform: uppercase;
         text-align: center;
         color: $dark;
@@ -70,17 +66,16 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         }
     }
 
-    // =============== HERO + PLAN CARDS ===============
     .ab-odt032-hero {
         background-color: #ffffff;
-        padding: 24px 16px 0;
+        padding: 40px 16px 0;
     }
 
     .ab-odt032-hero__title {
         font-family: $heading-font;
         font-weight: 700;
-        font-size: 28px;
-        line-height: 36px;
+        font-size: 31.5px;
+        line-height: 37.8px;
         text-transform: uppercase;
         text-align: center;
         color: $dark;
@@ -92,8 +87,8 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
     .ab-odt032-hero__subtitle {
         margin-top: 12px !important;
-        font-size: 16px;
-        line-height: 24px;
+        font-size: 16.875px;
+        line-height: 23.625px;
         text-align: center;
     }
 
@@ -103,23 +98,24 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
     .ab-odt032-plans {
         display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 32px;
-        margin-top: 28px;
+        justify-content: center;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 16px;
     }
 
     .ab-odt032-plan {
         position: relative;
         display: flex;
+        flex: 1 1 0;
         flex-direction: column;
-        width: 100%;
+        min-width: 0;
         max-width: 368px;
-        padding: 32px 24px;
+        padding: 16px 12px;
         background-color: #ffffff;
         border: 2px solid #e0e0e0;
         border-radius: 12px;
-        text-align: center;
+        text-align: left;
 
         &--popular {
             border-color: $blue;
@@ -129,30 +125,28 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
     .ab-odt032-plan__badge {
         position: absolute;
-        top: 0;
+        top: -11.7px;
         left: 50%;
-        transform: translate(-50%, -50%);
-        padding: 8px 24px;
+        transform: translateX(-50%);
+        padding: 3px 8px;
         border-radius: 20px;
         background-color: $red;
         font-weight: 600;
-        font-size: 16px;
-        line-height: 18px;
+        font-size: 10px;
+        line-height: 14px;
         color: #ffffff;
         white-space: nowrap;
     }
 
-    // Grows to fill, so the price block lines up in both cards (Figma: price at the same y in both)
     .ab-odt032-plan__top {
-        flex-grow: 1;
-        padding-bottom: 16px;
+        padding-bottom: 20px;
     }
 
     .ab-odt032-plan__name {
         font-family: $heading-font;
         font-weight: 700;
-        font-size: 22px;
-        line-height: 28px;
+        font-size: 16px;
+        line-height: 24px;
         color: $dark;
     }
 
@@ -160,70 +154,69 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         margin-top: 12px;
         font-weight: 900;
         font-style: italic;
-        font-size: 14px;
-        line-height: 21px;
+        font-size: 12px;
+        line-height: 16px;
         color: $grey;
     }
 
     .ab-odt032-plan__desc {
-        font-size: 14px;
-        line-height: 21px;
+        font-size: 12px;
+        line-height: 16px;
         color: $grey;
     }
 
     .ab-odt032-plan__price {
         display: flex;
         flex-direction: column;
-        align-items: center;
         gap: 12px;
+        margin-bottom: 24px;
     }
 
-    // Figma price row is 25px tall (36px glyphs centred in it)
     .ab-odt032-plan__amount {
+        margin-bottom: -1px;
         font-weight: 700;
-        font-size: 30px;
-        line-height: 22px;
+        font-size: 24px;
+        line-height: 18px;
         color: $dark;
 
         small {
             font-size: 16px;
-            line-height: 0; // don't let "/ year" grow the 25px row
+            line-height: 0;
         }
     }
 
     .ab-odt032-plan__period {
-        max-width: 272px;
         font-weight: 500;
-        font-size: 16px;
-        line-height: 24px;
+        font-size: 12px;
+        line-height: 16px;
     }
 
     .ab-odt032-plan__saving {
-        width: max-content;
-        max-width: 100%;
         padding: 2px 6px;
         border: 1px solid #b1e7c7;
         border-radius: 4px;
         background-color: #e1f7ea;
         font-weight: 600;
         font-size: 12px;
-        line-height: 20px;
+        line-height: 16px;
         color: #006d41;
     }
 
     .ab-odt032-plan__cta {
         display: flex;
+        flex-shrink: 0;
         justify-content: center;
         align-items: center;
         width: 100%;
         height: 46px;
-        margin-top: 32px;
+        margin-top: auto;
         padding: 0 10px;
         border-radius: 8px;
         background-color: $blue;
         font-weight: 700;
-        font-size: 18px;
-        line-height: 24px;
+        font-size: 16px;
+        line-height: 20px;
+        text-align: center;
         text-transform: uppercase;
         color: #ffffff;
         cursor: pointer;
@@ -231,19 +224,100 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
         &:hover,
         &:focus-visible {
-            background-color: darken($blue, 6%);
+            background-color: #005b94;
         }
+    }
+
+    // Mobile button reads "Select" only
+    .ab-odt032-plan__cta-name {
+        display: none;
     }
 
     // =============== NEXT SECTION (A MEMBERSHIP FOR EVERY YOU) ===============
     // Figma: white background so it separates from the light-blue "How it works" block (live is #e2eff4)
     div[class*="ai-subscription-tiers-"] {
+        padding-top: 32px;
         background-color: #ffffff;
+    }
+
+    div[class*="ai-subscription-tiers__header"] {
+        margin-bottom: 24px;
+    }
+
+    h2[class*="ai-subscription-tiers__title"] {
+        margin-bottom: 12px;
+    }
+
+    div[class*="ai-subscription-tiers__container"] {
+        div[class*="ai-subscription-tiers__grid"] {
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        div[class*="ai-subscription-tiers__grid"] > div[class*="ai-subscription-tier"] {
+            padding: 40px 24px 32px;
+        }
+
+        div[class*="ai-subscription-tier__price-"]:not([class*="amount"]):not([class*="period"]) {
+            margin-bottom: 0;
+            border-bottom-width: 1px;
+        }
+
+        .ab-odt032-blood-test {
+            box-sizing: border-box;
+            min-height: 71px;
+
+            div[class*="ai-subscription-tier__feature-indicator"] {
+                min-width: 55.6px;
+            }
+        }
+    }
+
+    div[class*="ai-subscription-tier"] {
+        .ab-cta-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding-top: 24px;
+
+            & ~ .ab-cta-container {
+                display: none;
+            }
+        }
+
+        .ab-cta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            width: 100%;
+            height: 46px;
+            border-radius: 8px;
+            background-color: $blue;
+            font-family: $body-font;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .ab-cancel-text {
+            font-family: $body-font;
+            font-weight: 400;
+            font-size: 13px;
+            line-height: 20px;
+            text-align: center;
+            color: #999999;
+        }
     }
 
     // =============== BOTH PLANS INCLUDE + TERMS ===============
     .ab-odt032-terms {
-        padding: 32px 16px 48px;
+        padding: 20px 24px 40px;
         background-color: #ffffff;
     }
 
@@ -251,17 +325,13 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         font-weight: 800;
         font-size: 16px;
         line-height: 24px;
-        text-align: center;
     }
 
     .ab-odt032-includes {
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        width: max-content;
-        max-width: 100%;
-        margin: 16px auto 0 !important;
+        gap: 8px;
+        margin-top: 16px !important;
     }
 
     .ab-odt032-include {
@@ -275,15 +345,14 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
     .ab-odt032-include__icon {
         flex-shrink: 0;
-        width: 20px;
-        height: 20px;
+        width: 20.4px;
+        height: 20.4px;
     }
 
     .ab-odt032-terms__text {
-        margin-top: 24px !important;
+        margin-top: 20px !important;
         font-size: 16px;
         line-height: 24px;
-        text-align: center;
 
         strong {
             display: block;
@@ -291,24 +360,22 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         }
     }
 
-    // =============== HOW YOUR MEMBERSHIP WORKS ===============
     .ab-odt032-how {
-        padding: 48px 16px;
+        padding: 32px 25px;
         background-color: $light-blue;
     }
 
     .ab-odt032-steps {
         display: grid;
         grid-template-columns: 1fr;
-        gap: 16px;
-        margin-top: 24px;
+        gap: 8px;
+        margin-top: 20px;
     }
 
     .ab-odt032-step {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 20px;
+        gap: 12px;
+        padding: 16px;
         border: 1px solid $blue;
         border-radius: 8px;
         background-color: #ffffff;
@@ -316,29 +383,30 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
 
     .ab-odt032-step__number {
         display: flex;
+        flex-shrink: 0;
         justify-content: center;
         align-items: center;
-        width: 40px;
-        height: 40px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         background-color: $blue;
         font-family: $heading-font;
         font-weight: 700;
-        font-size: 20px;
-        line-height: 30px;
+        font-size: 14px;
+        line-height: 18px;
         color: #ffffff;
     }
 
     .ab-odt032-step__content {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
     }
 
     .ab-odt032-step__title {
         font-weight: 700;
-        font-size: 20px;
-        line-height: 28px;
+        font-size: 16px;
+        line-height: 24px;
     }
 
     .ab-odt032-step__text {
@@ -350,17 +418,16 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 8px 16px;
-        margin-top: 24px !important;
+        gap: 2px;
+        margin-top: 12px !important;
 
         li {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 2px;
             margin: 0;
-            font-size: 16px;
-            line-height: 24px;
-            text-align: center;
+            font-size: 18px;
+            line-height: 26px;
 
             &:not(:last-child)::after {
                 content: "|";
@@ -369,13 +436,18 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         }
     }
 
-    @media screen and (max-width: 767px) {
-        .ab-odt032-trust {
-            flex-direction: column;
-            align-items: center;
+    @media screen and (max-width: 359px) {
+        .ab-odt032-plan__name {
+            font-size: 13px;
+        }
+    }
 
-            li:not(:last-child)::after {
-                display: none;
+    @media screen and (min-width: 560px) {
+        .ab-odt032-trust {
+            gap: 2px 16px;
+
+            li {
+                gap: 16px;
             }
         }
     }
@@ -401,23 +473,95 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
         }
 
         .ab-odt032-plans {
-            flex-direction: row;
-            justify-content: center;
-            align-items: stretch;
             gap: 24px;
+            margin-top: 28px;
+        }
+
+        .ab-odt032-plan {
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .ab-odt032-plan__badge {
+            top: -15.8px;
+            padding: 8px 24px;
+            font-size: 16px;
+            line-height: 19px;
+        }
+
+        .ab-odt032-plan__top {
+            flex-grow: 1;
+            padding-bottom: 16px;
         }
 
         .ab-odt032-plan__name {
             font-size: 24px;
+            line-height: 28px;
+        }
+
+        .ab-odt032-plan__tests,
+        .ab-odt032-plan__desc {
+            font-size: 14px;
+            line-height: 21px;
+        }
+
+        .ab-odt032-plan__price {
+            align-items: center;
+            margin-bottom: 32px;
         }
 
         .ab-odt032-plan__amount {
+            margin-bottom: -2px;
             font-size: 36px;
-            line-height: 25px;
+            line-height: 27px;
+        }
+
+        .ab-odt032-plan__period {
+            max-width: 272px;
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+        .ab-odt032-plan__saving {
+            line-height: 20px;
+        }
+
+        .ab-odt032-plan__cta {
+            font-size: 18px;
+            line-height: 24px;
+        }
+
+        .ab-odt032-plan__cta-name {
+            display: inline;
+        }
+
+        h2[class*="ai-subscription-tiers__title"] {
+            margin-bottom: 16px;
+            font-size: 32px;
+            line-height: 42px;
+        }
+
+        div[class*="ai-subscription-tiers__subtitle"] {
+            max-width: none;
+            font-size: 18px;
+            line-height: 26px;
+            color: $dark;
+        }
+
+        div[class*="ai-subscription-tier"] {
+            .ab-cta-container {
+                padding-top: 32px;
+            }
+
+            .ab-cta {
+                font-size: 18px;
+                line-height: 24px;
+            }
         }
 
         .ab-odt032-terms {
             padding: 16px 32px 64px;
+            text-align: center;
         }
 
         .ab-odt032-includes {
@@ -425,7 +569,10 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
             flex-wrap: wrap;
             justify-content: center;
             gap: 12px 32px;
-            width: auto;
+        }
+
+        .ab-odt032-terms__text {
+            margin-top: 24px !important;
         }
 
         .ab-odt032-how {
@@ -438,9 +585,47 @@ body:not(.AB-ODT032) #site-main > .slideshow--section[id*="sp_dynamic_slideshow_
             margin-top: 32px;
         }
 
-        .ab-odt032-trust li {
-            font-size: 18px;
-            line-height: 26px;
+        .ab-odt032-step {
+            flex-direction: column;
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .ab-odt032-step__number {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            line-height: 30px;
+        }
+
+        .ab-odt032-step__content {
+            gap: 8px;
+        }
+
+        .ab-odt032-step__title {
+            font-size: 20px;
+            line-height: 28px;
+        }
+
+        .ab-odt032-trust {
+            margin-top: 24px !important;
+        }
+    }
+
+    @media screen and (min-width: 990px) {
+        div[class*="ai-subscription-tiers__header"] {
+            margin-bottom: 40px;
+        }
+
+        div[class*="ai-subscription-tiers__container"] {
+            div[class*="ai-subscription-tiers__grid"] {
+                max-width: 780px;
+                margin-top: 40px;
+            }
+
+            div[class*="ai-subscription-tiers__grid"] > div[class*="ai-subscription-tier"] {
+                padding: 32px 19px;
+            }
         }
     }
 

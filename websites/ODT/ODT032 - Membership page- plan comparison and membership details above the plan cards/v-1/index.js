@@ -6,7 +6,7 @@
         test_name: "ODT032 - Membership page: plan comparison and membership details above the plan cards",
         page_initials: "AB-ODT032",
         test_variation: 1,
-        test_version: 0.0003,
+        test_version: 0.0009,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -22,8 +22,14 @@
                 pricePerYear: 349,
                 pricePerMonth: 29,
                 savingText: "Save £291 vs buying separately",
-                ctaLabel: "Select performance",
+                ctaName: "performance",
                 isPopular: false,
+                tier: {
+                    name: "PERFORMANCE PLAN",
+                    tests: "2 x ULTIMATE PERFORMANCE tests included per year, 59 biomarkers + vitals",
+                    featureName: "Ultimate Performance blood test",
+                    featureText: "59 biomarkers, all body systems",
+                },
             },
             {
                 id: "longevity_plan",
@@ -34,8 +40,14 @@
                 pricePerYear: 499,
                 pricePerMonth: 42,
                 savingText: "Save £380 vs buying separately",
-                ctaLabel: "Select longevity",
+                ctaName: "longevity",
                 isPopular: true,
+                tier: {
+                    name: "LONGEVITY PLAN",
+                    tests: "2 x ULTIMATE LONGEVITY tests included per year, 74 biomarkers + vitals",
+                    featureName: "Ultimate Longevity blood test",
+                    featureText: "74 biomarkers: everything in Performance plus 14 longevity markers, incl. Lp(a), ApoA/B and homocysteine",
+                },
             },
         ],
         includes: ["2 clinic appointments", "2 online GP consultations", "2 BMI and blood pressure checks", "10% off any other test"],
@@ -45,18 +57,29 @@
             { title: "Book whenever suits you.", text: "Tests, clinic visits and GP calls, in any order, within your plan period." },
         ],
         trust: ["In-house UKAS-accredited lab", "Approved NHS pathology supplier", "CQC regulated", "40+ of our own clinics, not outsourced"],
+        tiersSubtitle: "Choose your plan, compare what's included and select the membership that works for you.",
+        tierFeature: {
+            replaceRow: "Basic Full body MOT",
+            removeRow: "Advanced Full Body MOT",
+            frequency: "2× a year",
+        },
+        tierCancelText: "Cancel anytime, no minimum term",
     };
 
     const ASSETS = {
-        check_svg: /* HTML */ `
-            <svg class="ab-odt032-include__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M3 10.5L7.5 15L17 5.5" stroke="#3C9342" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" />
+        check_svg: `
+            <svg class="ab-odt032-include__icon" xmlns="http://www.w3.org/2000/svg" width="20.4" height="20.4" viewBox="0 0 20.4 20.4" fill="none">
+                <path d="M17 5.1L7.65 14.45L3.4 10.2" stroke="#3C9342" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         `,
     };
 
-    // Existing "DIRECT-TO-LAB HEALTH MONITORING" slideshow hero (.slideshow-slide__image-wrapper) - the test replaces it
     const HERO_SECTION = '#site-main > .slideshow--section[id*="sp_dynamic_slideshow_h1"]';
+
+    const TIERS_SUBTITLE = 'div[class*="ai-subscription-tiers__subtitle"]';
+    const TIERS_GRID = 'div[class*="ai-subscription-tiers__grid"]';
+    const TIER_CARD = `${TIERS_GRID} > div[class*="ai-subscription-tier"]`;
+    const TIER_FEATURES = 'div[class*="ai-subscription-tier__features"]';
 
     async function waitForElementAsync(predicate, timeout = 20000, frequency = 150) {
         const startTime = Date.now();
@@ -90,8 +113,8 @@
         return o ? [...s.querySelectorAll(o)] : [...document.querySelectorAll(s)];
     }
 
-    function planCardTemplate({ id, name, tests, description, pricePerYear, pricePerMonth, savingText, ctaLabel, isPopular }) {
-        return /* HTML */ `
+    function planCardTemplate({ id, name, tests, description, pricePerYear, pricePerMonth, savingText, ctaName, isPopular }) {
+        return `
             <div class="ab-odt032-plan${isPopular ? " ab-odt032-plan--popular" : ""}">
                 ${isPopular ? `<div class="ab-odt032-plan__badge">MOST POPULAR</div>` : ""}
                 <div class="ab-odt032-plan__top">
@@ -104,13 +127,15 @@
                     <div class="ab-odt032-plan__period">Equivalent to £${pricePerMonth} / month, paid upfront</div>
                     <div class="ab-odt032-plan__saving">✓ ${savingText}</div>
                 </div>
-                <div class="ab-odt032-plan__cta" role="button" tabindex="0" data-plan="${id}">${ctaLabel}</div>
+                <div class="ab-odt032-plan__cta" role="button" tabindex="0" aria-label="Select ${ctaName}" data-plan="${id}">
+                    <span>Select<span class="ab-odt032-plan__cta-name"> ${ctaName}</span></span>
+                </div>
             </div>
         `;
     }
 
     function topBlockTemplate() {
-        return /* HTML */ `
+        return `
             <div class="ab-odt032">
                 <section class="ab-odt032-hero">
                     <div class="ab-odt032-container">
@@ -162,6 +187,15 @@
         `;
     }
 
+    function tierCtaTemplate({ id, ctaName }) {
+        return `
+            <div class="ab-cta-container">
+                <div id="${id}" class="ab-cta" role="button" tabindex="0">Select ${ctaName}</div>
+                <div class="ab-cancel-text">${DATA.tierCancelText}</div>
+            </div>
+        `;
+    }
+
     function selectPlan(planId) {
         const plan = DATA.plans.find((item) => item.id === planId);
         if (!plan) return;
@@ -174,24 +208,61 @@
         });
     }
 
+    function bindSelectPlan(cta, planId) {
+        cta.addEventListener("click", () => selectPlan(planId));
+        cta.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectPlan(planId);
+            }
+        });
+    }
+
     function init() {
         if (window[page_initials] === true) return;
         q("body").classList.add(page_initials, `${page_initials}--v${test_variation}`, `${page_initials}--version:${test_version}`);
         window[page_initials] = true;
 
-        // New design takes the place of the old slideshow hero
         const heroSection = q(HERO_SECTION);
         heroSection.insertAdjacentHTML("afterend", topBlockTemplate());
         heroSection.classList.add("ab-odt032-hidden");
 
-        qq(".ab-odt032-plan__cta").forEach((cta) => {
-            cta.addEventListener("click", () => selectPlan(cta.dataset.plan));
-            cta.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    selectPlan(cta.dataset.plan);
-                }
-            });
+        qq(".ab-odt032-plan__cta").forEach((cta) => bindSelectPlan(cta, cta.dataset.plan));
+    }
+
+    function updateTiersSubtitle() {
+        q(TIERS_SUBTITLE).innerHTML = `<p>${DATA.tiersSubtitle}</p>`;
+    }
+
+    function updateTierFeatures(card, { featureName, featureText }) {
+        const rows = qq(card, `${TIER_FEATURES} > div`);
+        const findRow = (label) => rows.find((row) => q(row, 'div[class*="ai-subscription-tier__feature-name"]')?.textContent.trim().startsWith(label));
+
+        const bloodTestRow = findRow(DATA.tierFeature.replaceRow);
+        if (bloodTestRow) {
+            bloodTestRow.classList.add("ab-odt032-blood-test");
+            q(bloodTestRow, 'div[class*="ai-subscription-tier__feature-name"]').textContent = featureName;
+            q(bloodTestRow, 'div[class*="ai-subscription-tier__feature-subtext"]').textContent = featureText;
+            q(bloodTestRow, 'div[class*="ai-subscription-tier__superscript"]')?.remove();
+            q(bloodTestRow, 'div[class*="ai-subscription-tier__subscript"]').textContent = DATA.tierFeature.frequency;
+        }
+
+        findRow(DATA.tierFeature.removeRow)?.classList.add("ab-odt032-hidden");
+    }
+
+    function updateTierCards() {
+        qq(TIER_CARD).forEach((card) => {
+            const title = q(card, 'h3[class*="ai-subscription-tier__name"]').textContent.trim();
+            const plan = DATA.plans.find((item) => item.tier.name === title);
+            if (!plan) return;
+
+            q(card, 'div[class*="ai-subscription-tier__description"] strong').textContent = plan.tier.tests;
+            q(card, 'div[class*="ai-subscription-tier__recommended-badge"]')?.classList.add("ab-odt032-hidden");
+            updateTierFeatures(card, plan.tier);
+
+            if (q(card, ".ab-cta")) return;
+            q(card, TIER_FEATURES).insertAdjacentHTML("afterend", tierCtaTemplate(plan));
+            bindSelectPlan(q(card, ".ab-cta"), plan.id);
         });
     }
 
@@ -199,10 +270,17 @@
         return !!(q(`body:not(.${page_initials}):not(.${page_initials}--v${test_variation})`) && q(HERO_SECTION));
     }
 
+    function checkForTiersSection() {
+        return !!(q(TIERS_SUBTITLE) && qq(TIER_CARD).length >= 2 && q(TIERS_GRID).closest(".shopify-section").nextElementSibling);
+    }
+
     try {
-        // Fast polling: this test changes the top of the page, so apply it as early as possible
         await waitForElementAsync(checkForItems, 20000, 25);
         init();
+
+        await waitForElementAsync(checkForTiersSection, 20000, 25);
+        updateTiersSubtitle();
+        updateTierCards();
     } catch (error) {
         return false;
     }
