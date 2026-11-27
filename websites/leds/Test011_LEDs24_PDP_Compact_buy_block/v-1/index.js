@@ -3,11 +3,11 @@
         selectors: {
             buy: ".is-ctl-product .product-detail-buy",
             orderNumber: ".product-detail-headline > .container",
-            ups: ".k2p-ups-container",
             requiredWrapper: ".swp-productoptions-product--sections-required-wrapper",
             optionLabel: ".swp-productoptions-product--group__optionsWrapper .form-check.option-image .productoptions-info-section label.form-check-label",
             infoText: ".swp-productoptions-product--section-required-info > div",
             recoHeading: "#swp-productoptions--input-wrapper > .mt-4",
+            productBenefits: ".product-detail-top-facts",
         },
         classes: {
             body: "ab-t011-v1",
@@ -39,22 +39,22 @@
 
     function renderOrderNumber(buy) {
         const original = buy.querySelector(CONFIG.selectors.orderNumber);
-        const ups = buy.querySelector(CONFIG.selectors.ups);
+        const checkPoints = buy.querySelector(CONFIG.selectors.productBenefits);
         let moved = buy.querySelector(`.${CONFIG.classes.orderNumber}`);
         const source = original && original.querySelector(".col-12");
         const text = source ? source.textContent.replace(/\s+/g, " ").trim() : "";
 
-        if (!text || !ups) {
+        if (!text || !checkPoints) {
             if (moved) moved.remove();
             if (original) original.classList.remove(CONFIG.classes.orderNumberOrig);
             return;
         }
 
         original.classList.add(CONFIG.classes.orderNumberOrig);
-        if (!moved || moved.previousElementSibling !== ups) {
+        if (!moved || moved.previousElementSibling !== checkPoints) {
             if (moved) moved.remove();
             moved = el("div", CONFIG.classes.orderNumber);
-            ups.insertAdjacentElement("afterend", moved);
+            checkPoints.insertAdjacentElement("afterend", moved);
         }
         if (moved.textContent !== text) moved.textContent = text;
     }
