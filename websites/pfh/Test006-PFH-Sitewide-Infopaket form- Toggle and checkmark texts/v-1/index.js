@@ -7,12 +7,13 @@
 
   const COPY = {
     consent:
-      "Ich bin damit einverstanden, persönliche Studientipps und exklusive Angebote per E-Mail, Telefon oder WhatsApp zu erhalten – plus 4&nbsp;Wochen E-Campus gratis. Abmeldung jederzeit möglich. *",
+      "Ich bin damit einverstanden, persönliche Studientipps und exklusive Angebote per E-Mail, Telefon oder WhatsApp zu erhalten. Abmeldung jederzeit möglich. *",
     notePrefix: "Mit dem Absenden bestätigst du die ",
     noteSuffix: ".",
   };
 
-  const LINKED_CONSENTS = ["whatsapp_consent", "request_test_access"];
+  const LINKED_CONSENTS = ["whatsapp_consent"];
+  const BLOCKED_CONSENTS = ["request_test_access"];
   const MERGED_WRAPPERS = [".webform-whatsapp-wrapper", ".webform-request-test-access-wrapper"];
 
   function waitForElem(predicate, callback, timer = 15000, frequency = 100) {
@@ -42,6 +43,11 @@
       if (!input) return;
       const checked = consent.checked && isShown(input.closest(".js-form-item"));
       if (input.checked !== checked) input.checked = checked;
+    });
+
+    BLOCKED_CONSENTS.forEach((name) => {
+      const input = form.querySelector(`input[name="${name}"]`);
+      if (input && input.checked) input.checked = false;
     });
   };
 
