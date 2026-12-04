@@ -6,7 +6,7 @@
         test_name: "ODT032 - Membership page: plan comparison and membership details above the plan cards",
         page_initials: "AB-ODT032",
         test_variation: 1,
-        test_version: 0.0009,
+        test_version: 0.001,
     };
 
     const { page_initials, test_variation, test_version } = TEST_CONFIG;
@@ -60,10 +60,15 @@
         tiersSubtitle: "Choose your plan, compare what's included and select the membership that works for you.",
         tierFeature: {
             replaceRow: "Basic Full body MOT",
-            removeRow: "Advanced Full Body MOT",
+            removeRow: "Advanced",
             frequency: "2× a year",
         },
         tierCancelText: "Cancel anytime, no minimum term",
+        tierPrice: {
+            year: " / year",
+            month: (price) => `Equivalent to £${price} / month`,
+            savingsRow: "SAVINGS",
+        },
     };
 
     const ASSETS = {
@@ -248,6 +253,16 @@
         }
 
         findRow(DATA.tierFeature.removeRow)?.classList.add("ab-odt032-hidden");
+        findRow(DATA.tierPrice.savingsRow)?.classList.add("ab-odt032-hidden");
+    }
+
+    function updateTierPrice(card, { pricePerYear, pricePerMonth, savingText }) {
+        const period = q(card, 'div[class*="ai-subscription-tier__price-period"]');
+
+        q(card, 'div[class*="ai-subscription-tier__price-amount"]').innerHTML = `£${pricePerYear}<small class="ab-small">${DATA.tierPrice.year}</small>`;
+        period.textContent = DATA.tierPrice.month(pricePerMonth);
+
+        if (!q(card, ".ab-saving")) period.insertAdjacentHTML("afterend", `<div class="ab-saving">✓ ${savingText}</div>`);
     }
 
     function updateTierCards() {
@@ -258,6 +273,7 @@
 
             q(card, 'div[class*="ai-subscription-tier__description"] strong').textContent = plan.tier.tests;
             q(card, 'div[class*="ai-subscription-tier__recommended-badge"]')?.classList.add("ab-odt032-hidden");
+            updateTierPrice(card, plan);
             updateTierFeatures(card, plan.tier);
 
             if (q(card, ".ab-cta")) return;
