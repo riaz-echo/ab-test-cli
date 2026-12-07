@@ -756,3 +756,24 @@ $form: "#{$content} .webform-request-info-inner";
 body.#{$p}-v1 .paragraph--type--request-information .request-info-inner .request-info-content .webform-request-info-inner .webform-address-wrapper .request-info-address {
   display: block !important;
 }
+#header .product-discount-banner .#{$p}-promo {
+  margin: 0;
+
+  @media screen and (max-width: 47.9375rem) {
+    font-size: min(14px, calc((100vw - 32px) / 27.3));
+  }
+
+  &__br {
+    display: none;
+
+    @media screen and (max-width: 47.9375rem) {
+      display: inline;
+    }
+  }
+}
+
+#header .product-discount-banner .#{$p}-promo__icon {
+  flex: 0 0 auto;
+  width: 20px;
+  fill: none;
+}
