@@ -1,0 +1,13 @@
+{
+  "id": "1796219095293_8564_Test015_LEDs24___category_page___The_Lighting_Consultants_Effect",
+  "name": "Test015-LEDs24 - category page - The Lighting Consultants Effect",
+  "type": "A/B",
+  "website": "leds",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-02T13:44:55.293Z",
+  "createdAtReadable": "12/2/2026, 7:44:55 PM",
+  "lastUpdated": "2026-12-02T13:44:55.400Z"
+}
