@@ -1,0 +1,38 @@
+.AB-T009 {
+    @media (hover: hover) and (pointer: fine) {
+        .product-image-gallery .ab-t009-zoom-item {
+            overflow: hidden;
+            cursor: zoom-in;
+
+            img {
+                transform-origin: var(--ab-t009-x, 50%) var(--ab-t009-y, 50%);
+                transition: transform 0.25s ease-out;
+                will-change: transform;
+            }
+
+            &.ab-t009-zoom-item--active img {
+                transform: scale(var(--ab-t009-zoom, 2));
+            }
+        }
+    }
+
+    .product-image-slider .productGalleryMainSwiper {
+        .ab-t009-pinch-slide {
+            overflow: hidden;
+
+            .swiper-zoom-container {
+                transform-origin: 0 0;
+                transition: transform 0.2s ease-out;
+                will-change: transform;
+            }
+        }
+
+        .ab-t009-pinch-slide--gesture .swiper-zoom-container {
+            transition: none;
+        }
+
+        .ab-t009-pinch-slide--zoomed {
+            touch-action: none;
+        }
+    }
+}

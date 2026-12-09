@@ -1,0 +1,12 @@
+Test009 - PDP - Pinch-to-zoom & Zoom per Mousover 
+
+Changes - Description: 
+
+The product images should include a zoom feature that works directly on the image (no separate zoom button and no overlay/lightbox as in Test003).
+Desktop – Zoom on mouse-over: As soon as the user hovers over the main product image, the image zooms in (approx. 2x) within the existing image container.
+Desktop: The zoomed section follows the mouse cursor, so users can explore details simply by moving the mouse – no clicking or dragging.
+Desktop: When hovering the image, the cursor changes to a magnifier/zoom cursor to signal the feature. When the mouse leaves the image, the zoom resets to the normal view.
+Mobile – Pinch-to-zoom: Users can zoom into the product image with a two-finger pinch gesture directly in the gallery.
+Mobile: While zoomed in, users can move the image with one finger to view details. The gallery swipe to the next image must not be triggered while the image is zoomed in.
+Mobile: Pinching out (or a double tap) returns the image to its original size; afterwards, swiping through the gallery works as usual.
+IMPORTANT: Some products have a video loop in the gallery (should be in MP4 format) → this should be excluded from the zoom on both devices.

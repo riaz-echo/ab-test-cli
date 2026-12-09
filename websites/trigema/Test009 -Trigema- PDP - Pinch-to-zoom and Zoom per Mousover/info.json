@@ -1,0 +1,13 @@
+{
+  "id": "1796733058828_9672_Test009__Trigema__PDP___Pinch_to_zoom_and_Zoom_per_Mousover",
+  "name": "Test009 -Trigema- PDP - Pinch-to-zoom and Zoom per Mousover",
+  "type": "A/B",
+  "website": "trigema",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-08T12:30:58.829Z",
+  "createdAtReadable": "12/8/2026, 6:30:58 PM",
+  "lastUpdated": "2026-12-08T12:30:58.989Z"
+}
