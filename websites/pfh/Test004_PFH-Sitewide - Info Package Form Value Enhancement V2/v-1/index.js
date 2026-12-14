@@ -50,7 +50,7 @@
     };
 
     const testAssets = {
-        checkDesktop: `<svg class="${PREFIX}-benefits__icon" width="40" height="30" viewBox="0 0 40 30" fill="none" aria-hidden="true"><path d="M3 15L14 26L37 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        checkDesktop: `<svg class="${PREFIX}-benefits__icon" width="30" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 15L14 26L37 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         checkMobile: `<svg class="${PREFIX}-benefits__icon" width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1.35 7L6.3 11.95L16.65 1.6" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
         lock: `<svg class="${PREFIX}-secure__icon" width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true"><rect x="2" y="10" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
     };
@@ -129,6 +129,33 @@
         media.insertAdjacentHTML("beforeend", createBenefitsHTML("desktop", brochureSrc));
     };
 
+    // Desktop: the intro headline/subline wrap on smaller screens, pushing the form down.
+    // Expose the form's distance from the top of the media column so the card can follow it.
+    const DESKTOP_MQ = window.matchMedia("(min-width: 64rem)");
+
+    const syncFormOffset = (section) => {
+        const media = section.querySelector(`.${PREFIX}-benefits--desktop`)?.parentElement;
+        const form = section.querySelector(".request-info-inner form");
+        if (!media || !form) return;
+        if (!DESKTOP_MQ.matches) {
+            section.style.removeProperty(`--${PREFIX}-form-offset`);
+            return;
+        }
+        const mediaTop = media.getBoundingClientRect().top + parseFloat(getComputedStyle(media).paddingTop || 0);
+        const offset = Math.max(0, Math.round(form.getBoundingClientRect().top - mediaTop));
+        section.style.setProperty(`--${PREFIX}-form-offset`, `${offset}px`);
+    };
+
+    const watchFormOffset = (section) => {
+        if (section.hasAttribute(`data-${PREFIX}-offset`)) return;
+        section.setAttribute(`data-${PREFIX}-offset`, "");
+        const content = section.querySelector(".request-info-content");
+        const sync = () => syncFormOffset(section);
+        if (window.ResizeObserver && content) new ResizeObserver(sync).observe(content);
+        window.addEventListener("resize", sync);
+        sync();
+    };
+
     const applyForm = (form) => {
         const inner = form.querySelector(".webform-request-info-inner");
         if (!inner) return;
@@ -195,6 +222,7 @@
         applyIntro(content, brochureSrc);
         applyAside(section, brochureSrc);
         applyForm(form);
+        watchFormOffset(section);
     };
 
     const isInfopaketSection = (section) => !!section && (section.classList.contains(PREFIX) || /infopaket/i.test(section.querySelector(".request-info-section-headline")?.textContent || ""));

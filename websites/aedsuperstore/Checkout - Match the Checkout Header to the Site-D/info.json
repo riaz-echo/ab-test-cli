@@ -1,0 +1,13 @@
+{
+  "id": "1796804601428_6165_Checkout___Match_the_Checkout_Header_to_the_Site_D",
+  "name": "Checkout - Match the Checkout Header to the Site-D",
+  "type": "A/B",
+  "website": "aedsuperstore",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-09T08:23:21.428Z",
+  "createdAtReadable": "12/9/2026, 2:23:21 PM",
+  "lastUpdated": "2026-12-09T08:23:21.548Z"
+}
