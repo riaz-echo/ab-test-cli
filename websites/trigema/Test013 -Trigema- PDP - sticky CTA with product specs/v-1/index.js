@@ -57,12 +57,6 @@
         loadingTimer: null,
     };
 
-    function logInfo(message) {
-        console.log(`%cTrigema%c${TEST_ID}-${VARIANT_ID}`, "color: white; background: rgb(0, 0, 57); font-weight: 700; padding: 2px 4px; border-radius: 2px;", "margin-left: 8px; color: white; background: rgb(0, 57, 57); font-weight: 700; padding: 2px 4px; border-radius: 2px;", message);
-    }
-
-    logInfo("fired");
-
     function waitForElem(waitFor, callback, minElements = 1, isVariable = false, timer = 10000, frequency = 25) {
         let elements = isVariable ? window[waitFor] : document.querySelectorAll(waitFor);
         if (timer <= 0) return;
@@ -337,8 +331,6 @@
         ensureShadowStyles();
         waitForElem("#homie-shadow-host", ensureShadowStyles, 1, false, 20000, 250);
         waitForElem("#eyeAble_container_ID", ensureShadowStyles, 1, false, 20000, 250);
-
-        logInfo(`${testInfo.name} - bar rendered`);
     }
 
     function mainJs() {
