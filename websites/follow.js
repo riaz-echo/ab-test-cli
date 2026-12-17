@@ -101,12 +101,10 @@
     function clickFunction() {
         document.body.addEventListener("click", (e) => {
             if (e.target.closest(".ab--remove-button")) {
-                fireGA4Event("VC129_Removeclick", "X icon");
                 e.target.closest(".bag-item.js-bag-item")?.querySelector(".bag-item__remove")?.click();
             }
 
             if (e.target.closest(".bag-item__remove") && e.isTrusted) {
-                fireGA4Event("VC129_Removeclick", "Remove");
             }
 
             if (e.target.closest(".ab--close-button")) {
@@ -128,7 +126,6 @@
                 }
                 if (selector == ".cart-drawer" && !document.querySelector(".cart-drawer").classList.contains("inactive") && !document.querySelector(".cart-drawer").classList.contains("observed")) {
                     document.querySelector(".cart-drawer").classList.add("observed");
-                    fireGA4Event("VC129_ViewCart");
                 }
             });
 
@@ -143,19 +140,6 @@
             }
 
             observer.observe(document.querySelector(selector), config);
-        });
-    }
-
-    function fireGA4Event(eventName, eventLabel = "") {
-        window.dataLayer = window.dataLayer || [];
-
-        window.dataLayer.push({
-            event: "GA4event",
-            "ga4-event-name": "cro_event",
-            "ga4-event-p1-name": "event_category",
-            "ga4-event-p1-value": eventName,
-            "ga4-event-p2-name": "event_label",
-            "ga4-event-p2-value": eventLabel,
         });
     }
 
