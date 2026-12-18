@@ -1,0 +1,13 @@
+{
+  "id": "1796631667470_1955_Test008_LEDs24__PDP___LED_strip_product_recommendations_for_profiles",
+  "name": "Test008-LEDs24- PDP - LED strip product recommendations for profiles",
+  "type": "A/B",
+  "website": "leds",
+  "variations": [
+    "control",
+    "v-2"
+  ],
+  "createdAt": "2026-12-07T08:21:07.470Z",
+  "createdAtReadable": "12/7/2026, 2:21:07 PM",
+  "lastUpdated": "2026-12-07T08:21:07.599Z"
+}
