@@ -2,14 +2,21 @@ $t013-bar-height: 94px;
 $t013-dark: #262228;
 
 body.t013 {
+    @media (max-width: 767.98px) {
+        header .search-block .search-result {
+            left: 0;
+            right: 0;
+        }
+    }
+
+    .calendly-badge-widget {
+        translate: 0 calc(-1 * var(--t013-shift, 0px));
+        transition: translate 0.2s ease;
+    }
+
     .scroll-up-button.js-scroll-up-button {
         translate: 0 calc(-1 * var(--t013-shift, 0px));
         transition: transform 0.45s cubic-bezier(0.3, 0, 0.15, 1), opacity 0.45s, translate 0.2s ease;
-    }
-
-    .t013-highlight {
-        animation: t013-highlight 1.5s ease-out;
-        border-radius: 4px;
     }
 
     .t013-bar {
@@ -90,7 +97,7 @@ body.t013 {
 
     .t013-bar__price {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: baseline;
         column-gap: 12px;
         max-width: 100%;
@@ -124,9 +131,11 @@ body.t013 {
     .t013-bar .t013-bar__row {
         display: flex;
         align-items: center;
+        align-self: stretch;
         gap: 6px;
         max-width: 100%;
         height: 20px;
+        contain: inline-size;
         padding: 0;
         font-family: soehne, sans-serif;
         font-size: 14px;
@@ -180,6 +189,18 @@ body.t013 {
         white-space: nowrap;
     }
 
+    .t013-bar--sale {
+        .t013-bar__info {
+            min-width: min-content;
+        }
+
+        .t013-bar__cta {
+            flex: 0 1 auto;
+            min-width: 0;
+            white-space: normal;
+        }
+    }
+
     .t013-bar__spinner {
         display: none;
         position: absolute;
@@ -205,21 +226,28 @@ body.t013 {
             display: block;
         }
     }
+
+    @media (max-width: 389px) {
+        .t013-bar--sale {
+            .t013-bar__price {
+                column-gap: 8px;
+            }
+
+            .t013-bar__cta {
+                padding: 0 8px;
+            }
+        }
+    }
+
+    @media (max-width: 369px) {
+        .t013-bar--sale .t013-bar__cta {
+            padding: 0 4px;
+        }
+    }
 }
 
 @keyframes t013-spin {
     to {
         transform: rotate(360deg);
-    }
-}
-
-@keyframes t013-highlight {
-    0%,
-    60% {
-        box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px $t013-dark;
-    }
-
-    100% {
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0), 0 0 0 4px rgba(38, 34, 40, 0);
     }
 }

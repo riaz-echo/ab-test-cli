@@ -1,13 +1,5 @@
 (() => {
     window.__ab_variant = "v1_T013";
-    const testInfo = {
-        id: "T013",
-        name: "Test013 -Trigema- PDP - sticky CTA with product specs",
-        variation: 1,
-    };
-
-    const TEST_ID = "T013";
-    const VARIANT_ID = "V1";
 
     const COPY = {
         sizeLabel: "Größe",
@@ -18,6 +10,9 @@
         buyBox: ".product-detail-buy-box",
         mainButton: ".product-detail-buy-box .btn-add-to-cart",
         setButton: '[data-offcanvas-anchor="set"]',
+        setCard: ".product-detail-buy-box .setcard-wrapper",
+        colorLabel: ".product-detail-buy-box .product-variant__info--color",
+        sizeLabel: ".product-detail-buy-box .product-variant__info--size",
         colorSelector: ".product-detail-buy-box .product-variant__selector--color",
         colorName: ".product-detail-buy-box .product-variant__color-name",
         activeColor: ".product-detail-buy-box .product-color--active",
@@ -39,12 +34,17 @@
             #homie-welcome-message { translate: 0 calc(-1 * var(--t013-shift, 0px)) !important; transition: opacity .2s ease-in-out, transform .2s ease-in-out, translate .2s ease !important; }
         `,
         "#eyeAble_container_ID": `
-            #eyeAble_columID, #eyeAbleIntroNotification { translate: 0 calc(-1 * var(--t013-shift, 0px)) !important; }
+            :host([data-t013-ea]) #eyeAble_columID,
+            :host([data-t013-ea]) .eyeAble_mainicon_container,
+            :host([data-t013-ea]) #showAll_arrow { bottom: var(--t013-ea-bottom) !important; }
+            :host([data-t013-ea]) #eyeAbleIntroNotification { translate: 0 calc(-1 * var(--t013-ea-shift, 0px)) !important; }
         `,
     };
 
     const SHOW_BEFORE_BUTTON = true;
-    const HIGHLIGHT_TIME = 1500;
+    const SCROLL_OFFSET = 24;
+    const WIDGET_GAP = 12;
+    const SCROLL_UP_BOTTOM = 32;
     const LOADING_TIMEOUT = 8000;
 
     const state = {
@@ -153,6 +153,7 @@
         originalPrice.textContent = data.prices.original;
         originalPrice.hidden = !data.prices.original;
         price.classList.toggle("t013-bar__price--sale", !!data.prices.original);
+        bar.classList.toggle("t013-bar--sale", !!data.prices.original);
         price.hidden = !data.prices.current;
 
         const swatch = bar.querySelector(".t013-bar__swatch");
@@ -178,16 +179,54 @@
         const buttonOut = SHOW_BEFORE_BUTTON ? !state.buttonInView : state.buttonPassed;
         const visible = buttonOut && !state.footerInView && !isOverlayOpen();
 
+        ensureShadowStyles();
         if (visible) {
-            ensureShadowStyles();
-            document.body.style.setProperty("--t013-shift", `${bar.offsetHeight}px`);
+            document.body.style.setProperty("--t013-shift", `${bar.offsetHeight + WIDGET_GAP - SCROLL_UP_BOTTOM}px`);
         } else {
             document.body.style.removeProperty("--t013-shift");
         }
+        setEyeAbleShift(visible ? bar.offsetHeight : 0);
 
         bar.classList.toggle("t013-bar--visible", visible);
         bar.setAttribute("aria-hidden", String(!visible));
         document.body.classList.toggle("t013-bar-visible", visible);
+    }
+
+    // Right stack (scroll-up, chat, Calendly) keeps its control spacing and moves up as one,
+    // so the scroll-up button sits WIDGET_GAP above the bar (--t013-shift).
+    // Eye-Able icon + drawer (--t013-ea-shift): WIDGET_GAP above the bar while it shows,
+    // otherwise level with the chat button.
+    function setEyeAbleShift(barHeight) {
+        const host = document.querySelector("#eyeAble_container_ID");
+        const column = host?.shadowRoot?.querySelector("#eyeAble_columID");
+        const chatButton = document.querySelector("#homie-shadow-host")?.shadowRoot?.querySelector("#homie-launcher-button");
+        if (!column) return;
+
+        if (state.eyeAbleBottom === undefined) state.eyeAbleBottom = toPx(getComputedStyle(column).bottom);
+        const controlBottom = state.eyeAbleBottom;
+        const target = barHeight ? barHeight + WIDGET_GAP : chatButton ? toPx(getComputedStyle(chatButton).bottom) : controlBottom;
+        if (Number.isNaN(controlBottom) || Number.isNaN(target)) return;
+
+        document.body.style.setProperty("--t013-ea-bottom", `${target}px`);
+        document.body.style.setProperty("--t013-ea-shift", `${target - controlBottom}px`);
+        host.setAttribute("data-t013-ea", "");
+    }
+
+    function toPx(value) {
+        const number = parseFloat(value);
+        return value.endsWith("%") ? (window.innerHeight * number) / 100 : number;
+    }
+
+    function syncWidgets() {
+        ensureShadowStyles();
+        updateVisibility();
+    }
+
+    function clearWidgetShifts() {
+        document.body.style.removeProperty("--t013-shift");
+        document.body.style.removeProperty("--t013-ea-shift");
+        document.body.style.removeProperty("--t013-ea-bottom");
+        document.querySelector("#eyeAble_container_ID")?.removeAttribute("data-t013-ea");
     }
 
     function ensureShadowStyles() {
@@ -219,15 +258,11 @@
         }, 0);
     }
 
-    function scrollToAndHighlight(target) {
+    function scrollToSelector(labelSelector, selector) {
+        const target = document.querySelector(labelSelector) || document.querySelector(selector);
         if (!target) return;
-        const top = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset() - 24;
+        const top = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset() - SCROLL_OFFSET;
         window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
-
-        target.classList.remove("t013-highlight");
-        void target.offsetWidth;
-        target.classList.add("t013-highlight");
-        setTimeout(() => target.classList.remove("t013-highlight"), HIGHLIGHT_TIME);
     }
 
     function setLoading(cta, isLoading) {
@@ -247,12 +282,12 @@
             }
 
             if (e.target.closest(".t013-bar__color")) {
-                scrollToAndHighlight(document.querySelector(SELECTORS.colorSelector));
+                scrollToSelector(SELECTORS.colorLabel, SELECTORS.colorSelector);
                 return;
             }
 
             if (e.target.closest(".t013-bar__size")) {
-                scrollToAndHighlight(document.querySelector(SELECTORS.sizeSelector));
+                scrollToSelector(SELECTORS.sizeLabel, SELECTORS.sizeSelector);
             }
         });
     }
@@ -278,10 +313,7 @@
         const overlayObserver = new MutationObserver(() => {
             updateVisibility();
             const cta = document.querySelector(".t013-bar__cta--loading");
-            if (cta && document.querySelector(SELECTORS.miniBasket)?.classList.contains("active")) {
-                setLoading(cta, false);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            }
+            if (cta && document.querySelector(SELECTORS.miniBasket)?.classList.contains("active")) setLoading(cta, false);
         });
         overlayObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
         document.querySelectorAll(`${SELECTORS.offcanvas}, ${SELECTORS.miniBasket}`).forEach((el) => overlayObserver.observe(el, { attributes: true, attributeFilter: ["class"] }));
@@ -305,9 +337,8 @@
             root?.querySelector("#t013-shadow-style")?.remove();
             if (root) delete root.__t013Observed;
         });
-        document.querySelectorAll(".t013-highlight").forEach((el) => el.classList.remove("t013-highlight"));
         document.body.classList.remove("t013", "t013-bar-visible");
-        document.body.style.removeProperty("--t013-shift");
+        clearWidgetShifts();
         delete window.__t013Loaded;
         delete window.t013Destroy;
     }
@@ -315,7 +346,7 @@
     function init([mainButton]) {
         if (window.__t013Loaded || document.getElementById("t013-bar")) return;
         if (!mainButton || mainButton.disabled || mainButton.closest(SELECTORS.offcanvas)) return;
-        if (mainButton.matches(SELECTORS.setButton) || !getActiveSize()) return;
+        if (mainButton.matches(SELECTORS.setButton) || document.querySelector(SELECTORS.setCard) || !getActiveSize()) return;
 
         window.__t013Loaded = true;
         window.t013Destroy = destroy;
@@ -329,8 +360,8 @@
         clickFunction();
         observeElements();
         ensureShadowStyles();
-        waitForElem("#homie-shadow-host", ensureShadowStyles, 1, false, 20000, 250);
-        waitForElem("#eyeAble_container_ID", ensureShadowStyles, 1, false, 20000, 250);
+        waitForElem("#homie-shadow-host", syncWidgets, 1, false, 20000, 250);
+        waitForElem("#eyeAble_container_ID", syncWidgets, 1, false, 20000, 250);
     }
 
     function mainJs() {
