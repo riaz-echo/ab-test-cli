@@ -1,0 +1,13 @@
+{
+  "id": "1797519214583_5312_Test008_PFH___Landingpages___Infomaterial_only",
+  "name": "Test008 PFH - Landingpages - Infomaterial-only",
+  "type": "A/B",
+  "website": "pfh",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-17T14:53:34.583Z",
+  "createdAtReadable": "12/17/2026, 8:53:34 PM",
+  "lastUpdated": "2026-12-17T14:53:34.692Z"
+}
