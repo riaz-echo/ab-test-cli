@@ -1,0 +1,13 @@
+{
+  "id": "1797931031441_2963_PLP___Compress_SEO_Section_and_Image_Header_D",
+  "name": "PLP - Compress SEO Section and Image Header-D",
+  "type": "A/B",
+  "website": "steinertractor",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-22T09:17:11.441Z",
+  "createdAtReadable": "12/22/2026, 3:17:11 PM",
+  "lastUpdated": "2026-12-22T09:17:11.524Z"
+}
