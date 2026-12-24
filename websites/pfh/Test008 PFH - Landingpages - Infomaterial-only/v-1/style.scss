@@ -18,10 +18,22 @@ $desktop: "(min-width: 64rem)";
 $mobile: "(max-width: 63.9988rem)";
 $phone: "(max-width: 47.9375rem)";
 
+@function d($v) {
+    @return calc(#{$v} * var(--#{$p}-u));
+}
+
 $section: "#{$root} .paragraph--type--request-information.#{$p}-form-section";
 $inner: "#{$section} .request-info-inner";
 $content: "#{$inner} .request-info-content";
 $form: "#{$content} .webform-request-info-inner";
+
+#{$root} {
+    --#{$p}-u: 1px;
+
+    @media #{$desktop} {
+        --#{$p}-u: clamp(0.75px, 0.0520833vw, 1px);
+    }
+}
 
 #{$root} .#{$p}-hidden {
     display: none !important;
@@ -185,8 +197,8 @@ $form: "#{$content} .webform-request-info-inner";
         position: absolute;
         top: 0;
         right: 0;
-        left: calc(50% + 100px);
-        height: 540px;
+        left: calc(50% + #{d(100)});
+        height: #{d(540)};
 
         img {
             display: block;
@@ -199,10 +211,10 @@ $form: "#{$content} .webform-request-info-inner";
 
     &__avatar {
         position: absolute;
-        top: -20px;
-        left: calc(50% - 30px);
-        width: 560px;
-        height: 560px;
+        top: #{d(-20)};
+        left: calc(50% - #{d(30)});
+        width: #{d(560)};
+        height: #{d(560)};
         max-width: none;
         object-fit: contain;
     }
@@ -212,55 +224,55 @@ $form: "#{$content} .webform-request-info-inner";
     }
 
     &__content {
-        max-width: 625px;
-        padding: 69px 0 0;
+        max-width: #{d(625)};
+        padding: #{d(69)} 0 0;
     }
 
     &__headline {
-        margin: 0 0 29px;
+        margin: 0 0 #{d(33.33)};
         color: $navy;
-        font-size: 48px;
-        line-height: 56px;
+        font-size: #{d(48)};
+        line-height: #{d(56)};
         font-weight: 700;
     }
 
     &__overline {
-        margin-bottom: 12px !important;
+        margin-bottom: #{d(12)} !important;
         color: $navy-2;
-        font-size: 13px;
-        line-height: 18px;
+        font-size: #{d(13)};
+        line-height: #{d(18)};
         font-weight: 700;
         letter-spacing: 0.03em;
         text-transform: uppercase;
     }
 
     &__subline {
-        margin-bottom: 21px !important;
+        margin-bottom: #{d(21)} !important;
         color: $navy-2;
-        font-size: 20px;
-        line-height: 30px;
+        font-size: #{d(20)};
+        line-height: #{d(30)};
     }
 
     .#{$p}-roof--desktop {
-        top: -260px;
-        left: -120px;
+        top: #{d(-260)};
+        left: #{d(-120)};
     }
 
     @media #{$desktop} {
-        min-height: 540px;
+        min-height: #{d(540)};
     }
 
     @media (min-width: 64rem) and (max-width: 79.9988rem) {
         &__content {
-            max-width: 480px;
+            max-width: #{d(560)};
         }
 
         &__avatar {
             left: auto;
-            right: max(0px, calc(50% - 560px));
-            width: 460px;
-            height: 460px;
-            top: 80px;
+            right: max(0px, calc(50% - #{d(560)}));
+            width: #{d(460)};
+            height: #{d(460)};
+            top: #{d(80)};
         }
     }
 
@@ -292,7 +304,7 @@ $form: "#{$content} .webform-request-info-inner";
         }
 
         &__headline {
-            margin: 0 0 16px;
+            margin: 0 0 18px;
             font-size: min(30px, 7.7vw);
             line-height: 1.2333;
             text-align: center;
@@ -323,8 +335,8 @@ $form: "#{$content} .webform-request-info-inner";
 #{$root} .#{$p}-seals {
     display: flex;
     align-items: center;
-    gap: 28px;
-    margin-bottom: 22px;
+    gap: #{d(28)};
+    margin-bottom: #{d(22)};
 
     @media #{$mobile} {
         justify-content: space-between;
@@ -336,7 +348,7 @@ $form: "#{$content} .webform-request-info-inner";
 #{$root} .#{$p}-seal {
     display: block;
     flex: 0 0 auto;
-    height: 66px;
+    height: #{d(66)};
     aspect-ratio: 1;
     overflow: hidden;
 
@@ -355,7 +367,7 @@ $form: "#{$content} .webform-request-info-inner";
 
     &--check,
     &--direkt {
-        height: 64px;
+        height: #{d(64)};
 
         @media #{$mobile} {
             height: 46px;
@@ -402,24 +414,24 @@ $form: "#{$content} .webform-request-info-inner";
 #{$root} .#{$p}-rating {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
+    gap: #{d(10)};
+    margin-bottom: #{d(18)};
 
     &__stars {
         display: flex;
-        gap: 2px;
+        gap: #{d(2)};
     }
 
     &__star {
         display: block;
-        width: 18px;
-        height: 18px;
+        width: #{d(18)};
+        height: #{d(18)};
     }
 
     &__text {
         color: $grey-blue;
-        font-size: 15px;
-        line-height: 20px;
+        font-size: #{d(15)};
+        line-height: #{d(20)};
         font-weight: 700;
     }
 
@@ -464,32 +476,32 @@ $form: "#{$content} .webform-request-info-inner";
 #{$root} .#{$p}-usp {
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    width: 208px;
+    gap: #{d(3)};
+    width: #{d(208)};
     margin: 0;
     padding: 0;
 
     &__title {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: #{d(8)};
         color: $navy;
-        font-size: 18px;
-        line-height: 23px;
+        font-size: #{d(18)};
+        line-height: #{d(23)};
         font-weight: 700;
     }
 
     &__icon {
         flex: 0 0 auto;
-        width: 24px;
-        height: 24px;
+        width: #{d(24)};
+        height: #{d(24)};
         color: $navy;
     }
 
     &__text {
         color: $text;
-        font-size: 15px;
-        line-height: 19px;
+        font-size: #{d(15)};
+        line-height: #{d(19)};
     }
 
     @media #{$mobile} {
@@ -518,7 +530,7 @@ $form: "#{$content} .webform-request-info-inner";
     position: relative;
     overflow: hidden;
     margin: 0 !important;
-    padding: 72px 0 110px !important;
+    padding: #{d(72)} 0 #{d(110)} !important;
     background-color: $bg !important;
     color: $text;
 
@@ -528,8 +540,8 @@ $form: "#{$content} .webform-request-info-inner";
     }
 
     > .#{$p}-roof--desktop {
-        right: -280px;
-        top: 160px;
+        right: #{d(-280)};
+        top: #{d(160)};
     }
 
     @media #{$mobile} {
@@ -543,7 +555,7 @@ $form: "#{$content} .webform-request-info-inner";
 }
 
 #{$root} .#{$p}-aside {
-    flex: 0 1 560px;
+    flex: 0 1 #{d(560)};
     min-width: 0;
 
     p {
@@ -559,21 +571,21 @@ $form: "#{$content} .webform-request-info-inner";
 
 #{$root} .#{$p}-intro {
     &__overline {
-        margin-bottom: 11px !important;
+        margin-bottom: #{d(11)} !important;
         color: $cta;
-        font-size: 15px;
-        line-height: 20px;
+        font-size: #{d(15)};
+        line-height: #{d(20)};
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
     }
 
     &__headline {
-        max-width: 500px;
+        max-width: #{d(500)};
         margin: 0;
         color: $navy;
-        font-size: 30px;
-        line-height: 39px;
+        font-size: #{d(30)};
+        line-height: #{d(39)};
         font-weight: 700;
     }
 
@@ -597,66 +609,84 @@ $form: "#{$content} .webform-request-info-inner";
 
 #{$root} .#{$p}-brochure {
     position: relative;
-    height: 506px;
+    height: #{d(506)};
 
     &__glow {
         position: absolute;
-        top: -44px;
-        left: -20px;
-        width: 600px;
-        height: 600px;
+        top: #{d(-44)};
+        left: #{d(-20)};
+        width: #{d(600)};
+        height: #{d(600)};
         border-radius: 50%;
-        background: radial-gradient(circle 424px at center, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0) 280px);
+        background: radial-gradient(circle #{d(424)} at center, rgba(255, 255, 255, 0.85) 0, rgba(255, 255, 255, 0) #{d(280)});
         pointer-events: none;
     }
 
     &__img {
         position: absolute;
-        top: 45px;
-        left: 130px;
-        width: 300px;
-        height: 421px;
+        top: #{d(45)};
+        left: #{d(130)};
+        width: #{d(300)};
+        height: #{d(421)};
         max-width: none;
         object-fit: contain;
         transform: rotate(-3deg);
-        filter: drop-shadow(16px 29px 35px rgba(19, 59, 137, 0.4));
+        filter: drop-shadow(#{d(16)} #{d(29)} #{d(35)} rgba(19, 59, 137, 0.4));
     }
 
     &__badge {
         position: absolute;
-        top: 73px;
-        left: 40px;
+        top: #{d(73)};
+        left: #{d(40)};
         z-index: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        width: 128px;
-        height: 128px;
+        width: #{d(128)};
+        height: #{d(128)};
         border-radius: 50%;
         background-color: $cta;
-        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 #{d(5)} #{d(16)} rgba(0, 0, 0, 0.25);
         color: #fff;
-        font-size: 16px;
-        line-height: 20px;
+        font-size: #{d(16)};
+        line-height: #{d(20)};
         font-weight: 700;
         text-align: center;
         transform: rotate(-12deg);
     }
+    &__badge span:last-child {
+        text-transform: uppercase;
+    }
 
     &__label {
         position: absolute;
-        top: 379px;
-        left: 329px;
+        top: #{d(379)};
+        right: 0;
+        left: 0;
         z-index: 1;
-        padding: 6px 12px;
+        display: flex;
+        margin: 0;
+        pointer-events: none;
+
+        &::before {
+            content: "";
+            flex: 0 1 #{d(329)};
+            min-width: #{d(10)};
+        }
+    }
+
+    &__label-text {
+        flex: 0 0 auto;
+        max-width: calc(100% - #{d(10)});
+        padding: #{d(6)} #{d(12)};
         background-color: $navy;
-        box-shadow: 0 4px 11px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 #{d(4)} #{d(11)} rgba(0, 0, 0, 0.3);
         color: #fff;
-        font-size: 15px;
-        line-height: 19px;
+        font-size: #{d(15)};
+        line-height: #{d(19)};
         font-weight: 700;
-        white-space: nowrap;
+        pointer-events: auto;
     }
 
     @media #{$mobile} {
@@ -692,7 +722,13 @@ $form: "#{$content} .webform-request-info-inner";
 
         &__label {
             top: 217px;
-            left: calc(50% - 1px);
+
+            &::before {
+                flex-basis: calc(50% - 1px);
+            }
+        }
+
+        &__label-text {
             padding: 4px 9px;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
             font-size: 12px;
@@ -702,40 +738,40 @@ $form: "#{$content} .webform-request-info-inner";
 }
 
 @media (max-width: 379.98px) {
-    #{$root} .#{$p}-brochure__label {
-        left: calc(50% - 40px);
+    #{$root} .#{$p}-brochure__label::before {
+        flex-basis: calc(50% - 40px);
     }
 }
 
 #{$root} .#{$p}-benefits {
     position: relative;
     margin: 0;
-    padding: 22px;
-    border-left: 7px solid $cta;
+    padding: #{d(22)};
+    border-left: #{d(7)} solid $cta;
     background-color: #fff;
     list-style: none;
 
     &__item {
         display: flex;
         align-items: flex-start;
-        gap: 14px;
+        gap: #{d(14)};
         margin: 0;
         padding: 0;
         color: $navy;
-        font-size: 18px;
-        line-height: 26px;
+        font-size: #{d(18)};
+        line-height: #{d(26)};
         font-weight: 700;
 
         &:not(:first-child) {
-            margin-top: 16px;
+            margin-top: #{d(16)};
         }
     }
 
     &__icon {
         flex: 0 0 auto;
-        width: 26px;
-        height: 20px;
-        margin-top: 4px;
+        width: #{d(26)};
+        height: #{d(20)};
+        margin-top: #{d(4)};
         color: $green;
     }
 
@@ -777,8 +813,8 @@ $form: "#{$content} .webform-request-info-inner";
 #{$inner} {
     display: flex !important;
     flex-flow: row nowrap !important;
-    justify-content: space-between;
-    gap: 40px;
+    justify-content: flex-start;
+    gap: #{d(96)};
 
     @media #{$mobile} {
         flex-flow: column nowrap !important;
@@ -787,10 +823,10 @@ $form: "#{$content} .webform-request-info-inner";
 }
 
 #{$content} {
-    flex: 0 1 680px !important;
+    flex: 1 1 680px !important;
     width: auto !important;
     min-width: 0;
-    margin: 8px 0 0 !important;
+    margin: #{d(8)} 0 0 !important;
 
     @media #{$mobile} {
         flex: 0 0 auto !important;
@@ -831,7 +867,7 @@ $form: "#{$content} .webform-request-info-inner";
     flex: 0 0 auto !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 0 0 22px !important;
+    margin: 0 0 #{d(21.33)} !important;
 
     > label:not(.#{$p}-label) {
         display: none !important;
@@ -866,7 +902,7 @@ $form: "#{$content} .webform-request-info-inner";
 #{$form} .#{$p}-label {
     position: static !important;
     display: block !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 #{d(8)} !important;
     padding: 0 !important;
     color: $text !important;
     font-size: 17px !important;
@@ -912,10 +948,18 @@ $form: "#{$content} .webform-request-info-inner";
 }
 
 #{$form} > .webform-datenschutz-wrapper {
-    margin-top: 4px !important;
+    margin-top: #{d(5.33)} !important;
 
     @media #{$mobile} {
         margin-top: 5px !important;
+    }
+}
+
+#{$form} .#{$p}-consent-break {
+    display: none;
+
+    @media #{$mobile} {
+        display: block;
     }
 }
 
@@ -979,10 +1023,10 @@ $form: "#{$content} .webform-request-info-inner";
         "required button"
         ". secure";
     align-items: center;
-    gap: 13px 24px;
+    gap: #{d(14.67)} #{d(24)};
     width: 100% !important;
     max-width: none !important;
-    margin-top: 28px !important;
+    margin-top: #{d(26.67)} !important;
 
     > :not(.#{$p}-required):not(.#{$p}-secure) {
         grid-area: button;

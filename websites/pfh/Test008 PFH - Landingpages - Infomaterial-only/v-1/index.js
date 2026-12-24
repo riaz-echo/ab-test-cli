@@ -6,7 +6,7 @@
         test_name: "Test008 PFH - Landingpages - Infomaterial-only",
         page_initials: "AB-PFH008",
         test_variation: 1,
-        test_version: 0.001,
+        test_version: 0.002,
     };
 
     const {page_initials, test_variation, test_version} = TEST_CONFIG;
@@ -112,10 +112,12 @@
 
     function getCourse() {
         const text = q(H1).textContent.replace(/\s+/g, " ").trim();
-        const match = text.match(/^(.+?)\s+Fernstudium,?\s+(Bachelor|Master)$/i);
-        if (!match) return {headline: text, name: text.replace(/\s+Fernstudium$/i, ""), level: ""};
+        const swap = text.match(/^(.+?)\s+Fernstudium,\s*(Bachelor|Master)$/i);
+        const headline = swap ? `${swap[1]} ${swap[2]} Fernstudium` : text;
+        const match = text.match(/^(.+?)(?:\s+Fernstudium)?\s*,?\s+(Bachelor|Master)(?:\s+Fernstudium)?$/i);
+        if (!match) return {headline, name: text.replace(/\s+Fernstudium$/i, ""), level: ""};
         const [, name, level] = match;
-        return {headline: `${name} ${level} Fernstudium`, name, level};
+        return {headline, name, level};
     }
 
     function getDegree(level) {
@@ -146,6 +148,12 @@
 
     function badgeTemplate({name, src, alt}) {
         return `<span class="${P}-seal ${P}-seal--${name}"><img class="${P}-seal__img" src="${src}" alt="${alt}" width="480" height="480"></span>`;
+    }
+
+    function getLabel(course) {
+        const degree = getDegree(course.level);
+        const hasDegree = new RegExp(`(^|\\s)${degree.replace(/\./g, "\\.")}(\\s|$)`, "i").test(course.name);
+        return hasDegree ? course.name : [course.name, degree].filter(Boolean).join(" ");
     }
 
     function getBrochureSrc() {
@@ -197,7 +205,7 @@
                     <span class="${P}-brochure__glow" aria-hidden="true"></span>
                     ${brochureSrc ? `<img class="${P}-brochure__img" src="${brochureSrc}" alt="${label} Infomaterial der PFH" width="313" height="420">` : ""}
                     <p class="${P}-brochure__badge">${badge.map((line) => `<span>${line}</span>`).join("")}</p>
-                    <p class="${P}-brochure__label">${label}</p>
+                    <p class="${P}-brochure__label"><span class="${P}-brochure__label-text">${label}</span></p>
                 </div>
                 <ul class="${P}-benefits">
                     ${benefits.map((text) => `<li class="${P}-benefits__item">${ASSETS.check}<span>${text}</span></li>`).join("")}
@@ -253,6 +261,21 @@
         if (form) applyForm(form);
     }
 
+    function addConsentBreak(label) {
+        if (!label || q(label, `.${P}-consent-break`)) return;
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+            const index = node.nodeValue.indexOf("Der Widerruf");
+            if (index === -1) continue;
+            const rest = node.splitText(index);
+            const lineBreak = document.createElement("span");
+            lineBreak.className = `${P}-consent-break`;
+            rest.parentNode.insertBefore(lineBreak, rest);
+            return;
+        }
+    }
+
     function applyForm(form) {
         const inner = q(form, ".webform-request-info-inner");
         if (!inner) return;
@@ -277,6 +300,7 @@
         });
 
         q(inner, ".form-item-datenschutz")?.classList.remove("form-switch");
+        addConsentBreak(q(inner, ".form-item-datenschutz label"));
 
         const button = q(form, ".webform-button--submit");
         if (button && button.textContent.trim() !== DATA.form.cta) button.textContent = DATA.form.cta;
@@ -291,13 +315,29 @@
         }
     }
 
-    function scrollToForm(event) {
+    function getFormTop() {
         const target = q(`${FORM_SECTION} .request-info-content`);
-        if (!target) return;
-        event.preventDefault();
         const header = q("#header");
-        const offset = header ? header.getBoundingClientRect().bottom : 0;
-        window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY - offset - 16, behavior: "smooth"});
+        const offset = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+        return target.getBoundingClientRect().top + window.scrollY - offset - 16;
+    }
+
+    function scrollToForm(event) {
+        if (!event.target.closest || !event.target.closest(INFO_CTA) || !q(`${FORM_SECTION} .request-info-content`)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.scrollTo({top: getFormTop(), behavior: "smooth"});
+        let timer;
+        const settle = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                window.removeEventListener("scroll", settle);
+                const top = getFormTop();
+                if (Math.abs(top - window.scrollY) > 2) window.scrollTo({top, behavior: "smooth"});
+            }, 150);
+        };
+        window.addEventListener("scroll", settle, {passive: true});
+        settle();
     }
 
     function syncHeaderOffset() {
@@ -340,7 +380,7 @@
         window[page_initials] = true;
 
         const course = getCourse();
-        const label = [course.name, getDegree(course.level)].filter(Boolean).join(" ");
+        const label = getLabel(course);
         const brochureSrc = getBrochureSrc();
 
         buildHero(course);
@@ -348,7 +388,7 @@
         applyFormSection(brochureSrc, label);
         watchForm(brochureSrc, label);
 
-        qq(INFO_CTA).forEach((cta) => cta.addEventListener("click", scrollToForm));
+        document.addEventListener("click", scrollToForm, true);
         syncHeaderOffset();
     }
 
