@@ -1,0 +1,13 @@
+{
+  "id": "1797929376853_4080_Homepage___Add_Recommended_Search_Terms_DTM",
+  "name": "Homepage - Add Recommended Search Terms-DTM",
+  "type": "A/B",
+  "website": "domyown",
+  "variations": [
+    "control",
+    "v-1"
+  ],
+  "createdAt": "2026-12-22T08:49:36.853Z",
+  "createdAtReadable": "12/22/2026, 2:49:36 PM",
+  "lastUpdated": "2026-12-22T08:49:36.988Z"
+}
